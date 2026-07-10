@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shwetang Mishra | Senior Data Engineer</title>
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Prism.js for Code Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    
+    <!-- Mermaid.js for Architecture Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true, theme: 'dark'});</script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 400: '#2dd4bf', 500: '#14b8a6', 900: '#134e4a' },
+                        dark: { 800: '#1e293b', 900: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-panel border-b-0">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-bold text-xl tracking-wider text-white">SM<span class="text-brand-400">.</span></span>
+            <div class="space-x-6 text-sm font-medium text-slate-300">
+                <a href="#architecture" class="hover:text-brand-400 transition">Architecture</a>
+                <a href="#projects" class="hover:text-brand-400 transition">Projects</a>
+                <a href="#code" class="hover:text-brand-400 transition">Code</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-6xl mx-auto px-6 pt-40 pb-20">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6">
+            Shwetang Mishra
+        </h1>
+        <h2 class="text-2xl md:text-3xl font-light text-slate-400 mb-8">
+            Senior Data Engineer building <span class="text-brand-400 font-semibold">scalable pipelines</span> & <span class="text-brand-400 font-semibold">governed data models</span>.
+        </h2>
+        <div class="flex flex-wrap gap-4 mb-10">
+            <span class="px-4 py-2 text-sm font-semibold bg-brand-900/50 text-brand-400 border border-brand-500/30 rounded-md shadow-sm">
+                🏆 AWS Certified Data Engineer – Associate
+            </span>
+            <span class="px-4 py-2 text-sm font-semibold bg-brand-900/50 text-brand-400 border border-brand-500/30 rounded-md shadow-sm">
+                ☁️ AWS Certified Cloud Practitioner
+            </span>
+        </div>
+        <p class="text-lg text-slate-400 max-w-3xl leading-relaxed">
+            I specialize in enterprise data architecture, transforming raw, high-volume transactional data into GAAP-compliant, analytics-ready assets using Snowflake, dbt, and AWS infrastructure. 
+        </p>
+    </header>
+
+    <!-- System Architecture Visual -->
+    <section id="architecture" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h3 class="text-3xl font-bold text-white mb-8">System Architecture Concept</h3>
+        <p class="text-slate-400 mb-8">A high-level view of my preferred modern data stack for handling high-throughput ELT and automated audit frameworks.</p>
+        
+        <div class="glass-panel p-8 rounded-xl overflow-x-auto">
+            <!-- Mermaid Diagram -->
+            <div class="mermaid flex justify-center">
+                graph LR
+                    subgraph Sources
+                    A[(Transactional DB)] -->|CDC / Kafka| B(AWS S3 Raw)
+                    F[3rd Party APIs] -->|Python / SnapLogic| B
+                    end
+                    
+                    subgraph Compute & Warehouse
+                    B -->|Snowpipe| C{Snowflake Staging}
+                    C -->|dbt Transformations| D[(Data Marts)]
+                    end
+                    
+                    subgraph Serving & Audit
+                    D -->|GAAP Compliance Checks| E[Audit Logs]
+                    D -->|Optimized Extracts| G[Tableau / BI]
+                    end
+                    
+                    style A fill:#1e293b,stroke:#475569,stroke-width:2px
+                    style C fill:#1e293b,stroke:#2dd4bf,stroke-width:2px
+                    style D fill:#1e293b,stroke:#2dd4bf,stroke-width:2px
+                    style G fill:#1e293b,stroke:#475569,stroke-width:2px
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep-Dive Projects -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h3 class="text-3xl font-bold text-white mb-12">Featured Engineering Initiatives</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Project 1 -->
+            <div class="glass-panel p-8 rounded-xl hover:border-brand-500/50 transition duration-300">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-white">Automated COGS Audit Platform</h4>
+                    <span class="text-xs font-mono text-brand-400 bg-brand-900/30 px-2 py-1 rounded">Snowflake & dbt</span>
+                </div>
+                <div class="space-y-4 text-sm text-slate-300">
+                    <p><strong class="text-slate-100">The Challenge:</strong> Manual financial review processes for Cost of Goods Sold (COGS) were prone to variance and slow audit cycles.</p>
+                    <p><strong class="text-slate-100">Architecture:</strong> Designed a framework reconciling inventory, manufacturing, and shipping tables. Built automated data quality tests in dbt to flag schema anomalies and financial discrepancies.</p>
+                    <p><strong class="text-slate-100">Business Impact:</strong> Replaced legacy reviews with near real-time variance detection, drastically reducing audit cycle times and securing revenue streams.</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass-panel p-8 rounded-xl hover:border-brand-500/50 transition duration-300">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-white">GAAP-Compliant Data Pipelines</h4>
+                    <span class="text-xs font-mono text-brand-400 bg-brand-900/30 px-2 py-1 rounded">SQL & Governance</span>
+                </div>
+                <div class="space-y-4 text-sm text-slate-300">
+                    <p><strong class="text-slate-100">The Challenge:</strong> Financial compliance required absolute data integrity and flawless historical tracking for ledger balancing.</p>
+                    <p><strong class="text-slate-100">Architecture:</strong> Implemented strict, schema-enforced ELT pipelines utilizing SCD Type 2 dimensions and robust window functions to compute compliance-grade ledger data.</p>
+                    <p><strong class="text-slate-100">Business Impact:</strong> Achieved 100% audit validation with zero-loss financial data replication, empowering executive confidence in automated reporting.</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="glass-panel p-8 rounded-xl hover:border-brand-500/50 transition duration-300">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-white">Enterprise Sales Data Pipelines</h4>
+                    <span class="text-xs font-mono text-brand-400 bg-brand-900/30 px-2 py-1 rounded">Kafka & AWS</span>
+                </div>
+                <div class="space-y-4 text-sm text-slate-300">
+                    <p><strong class="text-slate-100">The Challenge:</strong> Account Managers lacked timely transactional data due to bottlenecked batch processing.</p>
+                    <p><strong class="text-slate-100">Architecture:</strong> Engineered high-throughput data ingestion utilizing Kafka and AWS, optimizing the data presentation layers specifically for BI consumption tools like Tableau.</p>
+                    <p><strong class="text-slate-100">Business Impact:</strong> Enabled self-service analytics for Account Managers, delivering daily actionable insights on client accounts and net sales trends.</p>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="glass-panel p-8 rounded-xl hover:border-brand-500/50 transition duration-300">
+                <div class="flex justify-between items-start mb-4">
+                    <h4 class="text-xl font-bold text-white">Supply Chain Analytical Products</h4>
+                    <span class="text-xs font-mono text-brand-400 bg-brand-900/30 px-2 py-1 rounded">Python & SnapLogic</span>
+                </div>
+                <div class="space-y-4 text-sm text-slate-300">
+                    <p><strong class="text-slate-100">The Challenge:</strong> Fragmented operational data caused blind spots in inventory forecasting and logistics.</p>
+                    <p><strong class="text-slate-100">Architecture:</strong> Architected centralized data products using SnapLogic for integration and Python for advanced transformations, creating a unified data mart.</p>
+                    <p><strong class="text-slate-100">Business Impact:</strong> Resolved critical supply bottlenecks by providing transparent inventory tracking across diverse, cross-functional business units.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Code Sample Showcase -->
+    <section id="code" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h3 class="text-3xl font-bold text-white mb-8">Engineering Standards & Code</h3>
+        <p class="text-slate-400 mb-8">A brief example of my approach to complex analytical logic. This snippet demonstrates utilizing window functions and conditional aggregations to calculate rolling net sales while handling sparse data structures safely.</p>
+        
+        <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-700">
+            <div class="bg-slate-800 px-4 py-2 flex items-center space-x-2 border-b border-slate-700">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="text-xs text-slate-400 font-mono ml-4">sales_financial_aggregations.sql</span>
+            </div>
+            <pre class="m-0 text-sm"><code class="language-sql">
+-- CTE to standardize historical data and isolate net sales
+WITH cleansed_sales AS (
+    SELECT 
+        account_id,
+        order_date,
+        -- Ensuring strict calculation of Net Sales over averages
+        COALESCE(gross_revenue, 0) - COALESCE(returns, 0) - COALESCE(discounts, 0) AS net_sales,
+        fiscal_quarter
+    FROM raw.enterprise_transactions
+    WHERE order_date >= DATEADD(year, -2, CURRENT_DATE())
+      AND status = 'COMPLETED'
+),
+-- Calculating rolling trends for Account Manager BI Consumption
+rolling_metrics AS (
+    SELECT 
+        account_id,
+        fiscal_quarter,
+        SUM(net_sales) AS quarter_net_sales,
+        SUM(SUM(net_sales)) OVER (
+            PARTITION BY account_id 
+            ORDER BY fiscal_quarter 
+            ROWS BETWEEN 3 PRECEDING AND CURRENT ROW
+        ) AS rolling_12_month_sales
+    FROM cleansed_sales
+    GROUP BY account_id, fiscal_quarter
+)
+SELECT * FROM rolling_metrics;
+            </code></pre>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-12 mt-12 text-center text-slate-500 text-sm">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <p>&copy; 2026 Shwetang Mishra. Engineered for scalability.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0 font-medium">
+                <a href="mailto:your.email@example.com" class="hover:text-brand-400 transition">Email</a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank" class="hover:text-brand-400 transition">LinkedIn</a>
+                <a href="https://github.com/yourusername" target="_blank" class="hover:text-brand-400 transition">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
